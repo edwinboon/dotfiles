@@ -1,7 +1,7 @@
 # dotfiles
 
 Edwin's macOS dotfiles: zsh + Powerlevel10k, WezTerm, tmux and a Neovim setup
-for TypeScript, Go, Python and Flutter work. Clone and run `install.sh` on a new
+for TypeScript, Go and Python work. Clone and run `install.sh` on a new
 machine.
 
 > Built for Apple Silicon Macs (Homebrew in `/opt/homebrew`).
@@ -86,7 +86,6 @@ installation, fill in your values in `~/.zshrc.secrets` (see
 | `<leader>vca` / `<leader>rn` | Code action / rename |
 | `<leader>mp` | Format file |
 | `<leader>xw` / `<leader>xd` | Trouble: workspace / buffer diagnostics |
-| `<leader>ot` / `<leader>oa` | opencode: toggle / ask |
 
 ## Structure
 

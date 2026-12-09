@@ -1,6 +1,5 @@
 # ---- Taps ----
 tap "ankitpokhrel/jira-cli"
-tap "anomalyco/tap"
 tap "azure/functions"
 tap "carvel-dev/carvel"
 tap "evangelischeomroep/eo-cli"
