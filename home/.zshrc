@@ -93,8 +93,9 @@ esac
 # ---- Go ----
 export PATH="$HOME/go/bin:$PATH"
 
-# ---- Envman ----
-[ -s "$HOME/.config/envman/load.sh" ] && source "$HOME/.config/envman/load.sh"
+# ---- ~/.local/bin ----
+# Claude Code's native installer puts `claude` here.
+export PATH="$HOME/.local/bin:$PATH"
 
 # ---- Bun ----
 export BUN_INSTALL="$HOME/.bun"
