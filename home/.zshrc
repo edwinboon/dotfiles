@@ -97,6 +97,9 @@ export PATH="$HOME/go/bin:$PATH"
 # Claude Code's native installer puts `claude` here.
 export PATH="$HOME/.local/bin:$PATH"
 
+# ---- Rokit (Roblox toolchain) ----
+export PATH="$HOME/.rokit/bin:$PATH"
+
 # ---- Bun ----
 export BUN_INSTALL="$HOME/.bun"
 export PATH="$BUN_INSTALL/bin:$PATH"
