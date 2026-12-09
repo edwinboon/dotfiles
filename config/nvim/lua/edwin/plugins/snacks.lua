@@ -10,6 +10,8 @@ return {
                     cycle = false,
                 },
             },
+            -- nicer vim.ui.input prompts (e.g. LSP rename)
+            input = { enabled = true },
             quickfile = {
                 enabled = true,
                 exclude = { "latex" },
