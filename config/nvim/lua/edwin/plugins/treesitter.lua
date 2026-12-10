@@ -15,6 +15,10 @@ return {
 	},
 	{
 		"nvim-treesitter/nvim-treesitter",
+		-- nvim-treesitter's default branch is now `main`, a rewrite without
+		-- `nvim-treesitter.configs`. This config uses the old API, so pin the
+		-- frozen `master` branch; otherwise a fresh install gets `main` and breaks.
+		branch = "master",
 		event = { "BufReadPre", "BufNewFile" },
 		build = ":TSUpdate",
 		config = function()
