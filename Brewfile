@@ -36,7 +36,7 @@ brew "microsoft/mssql-release/msodbcsql", link: false
 brew "microsoft/mssql-release/mssql-tools"
 
 # ---- Cloud & infra ----
-brew "azure-cli"
+cask "azure-cli" # moved from a formula to a cask in Homebrew
 brew "azure/functions/azure-functions-core-tools@4"
 brew "kapp"
 brew "minikube"
@@ -44,7 +44,9 @@ brew "supabase/tap/supabase"
 
 # ---- Work (EO) ----
 brew "ankitpokhrel/jira-cli/jira-cli"
-cask "evangelischeomroep/eo-cli/eo"
+# Disabled: the eo cask depends on the azure-cli *formula*, which Homebrew
+# replaced with a cask, so it cannot install. Re-enable once eo-cli fixes it.
+# cask "evangelischeomroep/eo-cli/eo"
 
 # ---- Misc ----
 brew "mkcert"
