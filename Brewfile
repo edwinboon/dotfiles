@@ -2,7 +2,7 @@
 tap "ankitpokhrel/jira-cli"
 tap "azure/functions"
 tap "carvel-dev/carvel"
-tap "evangelischeomroep/eo-cli"
+tap "evangelischeomroep/eo-cli", "https://github.com/evangelischeomroep/eo-cli"
 tap "microsoft/mssql-release"
 tap "supabase/tap"
 

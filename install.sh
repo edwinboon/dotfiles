@@ -36,8 +36,16 @@ eval "$(/opt/homebrew/bin/brew shellenv)"
 # Homebrew refuses to load formulae from third-party taps until they are
 # trusted. Trust exactly the taps this Brewfile declares, nothing else.
 if brew trust --help &>/dev/null; then
-  grep -E '^tap "' "$DOTFILES_DIR/Brewfile" | cut -d'"' -f2 | while read -r tap; do
-    brew tap "$tap"
+  # A tap line may carry a custom URL as its second string:
+  #   tap "owner/name", "https://github.com/owner/repo"
+  grep -E '^tap "' "$DOTFILES_DIR/Brewfile" | while read -r line; do
+    tap="$(echo "$line" | cut -d'"' -f2)"
+    url="$(echo "$line" | cut -d'"' -f4)"
+    if [ -n "$url" ]; then
+      brew tap "$tap" "$url"
+    else
+      brew tap "$tap"
+    fi
     brew trust --tap "$tap"
   done
 fi
