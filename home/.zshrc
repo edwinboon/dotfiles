@@ -18,7 +18,16 @@ fi
 # ---- Completion ----
 # Needed before anything that calls `compdef` (eo, bun, nvm completions). Kept
 # above instant prompt because compinit may ask about insecure directories.
-autoload -Uz compinit && compinit
+# The full security check runs at most once a day; otherwise the cached dump is used.
+autoload -Uz compinit
+() {
+  setopt local_options extended_glob
+  if [[ -n ${ZDOTDIR:-$HOME}/.zcompdump(#qN.mh+24) || ! -f ${ZDOTDIR:-$HOME}/.zcompdump ]]; then
+    compinit
+  else
+    compinit -C
+  fi
+}
 
 # Suppress any remaining instant-prompt warnings (belt-and-suspenders).
 typeset -g POWERLEVEL9K_INSTANT_PROMPT=quiet
@@ -33,7 +42,6 @@ fi
 # Theme + plugins installed via Homebrew
 [[ -r /opt/homebrew/share/powerlevel10k/powerlevel10k.zsh-theme ]] && source /opt/homebrew/share/powerlevel10k/powerlevel10k.zsh-theme
 [[ -r /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh ]] && source /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh
-[[ -r /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]] && source /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
 [[ -f ~/.p10k.zsh ]] && source ~/.p10k.zsh
@@ -52,6 +60,13 @@ setopt hist_verify
 # ---- completion using arrow keys (based on history) ----
 bindkey '^[[A' history-search-backward
 bindkey '^[[B' history-search-forward
+
+# ---- fzf ----
+# Ctrl-R: fuzzy history search, Ctrl-T: insert a file path, Alt-C: cd into a directory.
+# Sourced after the arrow-key bindings above, which stay as they are.
+if command -v fzf >/dev/null 2>&1; then
+  source <(fzf --zsh)
+fi
 
 # ---- Eza (better ls) -----
 if command -v eza >/dev/null 2>&1; then
@@ -108,3 +123,7 @@ export PATH="$BUN_INSTALL/bin:$PATH"
 # ---- Secrets (not tracked in git) ----
 # Put things like NPM_TOKEN in ~/.zshrc.secrets
 [[ -f ~/.zshrc.secrets ]] && source ~/.zshrc.secrets
+
+# ---- Syntax highlighting ----
+# Must be sourced last: it only highlights widgets that exist when it loads.
+[[ -r /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]] && source /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh

@@ -11,7 +11,7 @@ machine.
 | Tool | Config | Highlights |
 | --- | --- | --- |
 | zsh | `home/.zshrc` | Powerlevel10k, autosuggestions, syntax highlighting, zoxide (`cd`), eza (`ls`), direnv, nvm |
-| WezTerm | `home/.wezterm.lua` | MesloLGS Nerd Font, custom dark theme, no tab bar (tmux handles that) |
+| WezTerm | `home/.wezterm.lua` | FiraCode Nerd Font, Snazzy theme, no tab bar (tmux handles that) |
 | tmux | `home/.tmux.conf` | Prefix `Ctrl+Space`, vim-style panes, sessions survive reboots (resurrect + continuum) |
 | Neovim | `config/nvim/` | lazy.nvim, native LSP + Mason, conform (format on save), nvim-lint, snacks picker, harpoon, oil, Copilot |
 | git | `home/.gitconfig` | Shared defaults; your identity goes in `~/.gitconfig.local` |
