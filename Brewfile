@@ -9,6 +9,7 @@ tap "supabase/tap"
 # ---- Shell & terminal ----
 brew "direnv"
 brew "eza"
+brew "fzf"
 brew "powerlevel10k"
 brew "ripgrep"
 brew "tmux"
@@ -16,7 +17,7 @@ brew "zoxide"
 brew "zsh-autosuggestions"
 brew "zsh-syntax-highlighting"
 brew "tree"
-cask "font-meslo-lg-nerd-font"
+cask "font-fira-code-nerd-font"
 cask "wezterm"
 
 # ---- Editor & git ----
