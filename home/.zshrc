@@ -16,7 +16,7 @@ if [[ -z "$JAVA_HOME" ]] && [[ -x /usr/libexec/java_home ]]; then
 fi
 
 # ---- Completion ----
-# Needed before anything that calls `compdef` (eo, bun, nvm completions). Kept
+# Needed before anything that calls `compdef` (eo, bun completions). Kept
 # above instant prompt because compinit may ask about insecure directories.
 # The full security check runs at most once a day; otherwise the cached dump is used.
 autoload -Uz compinit
@@ -92,11 +92,28 @@ fi
 # ---- Pnpm ----
 alias pn="pnpm"
 
-# ---- NVM ----
-# After Homebrew, so the nvm-selected node wins over Homebrew's node.
-export NVM_DIR="$HOME/.nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
-[ -s "$NVM_DIR/bash_completion" ] && . "$NVM_DIR/bash_completion"
+# ---- Node (fnm) ----
+# Node comes from fnm, not Homebrew. On every cd, fnm switches to the version a
+# repo asks for: .nvmrc or .node-version (searched upwards), else the highest
+# installed version that satisfies package.json "engines". Elsewhere: the default.
+if command -v fnm >/dev/null 2>&1; then
+  eval "$(fnm env --use-on-cd --version-file-strategy=recursive --shell zsh)"
+
+  # Install the newest Node LTS, make it the default and remove older LTS
+  # versions of the same major. Run this whenever a security release is out.
+  node-update() {
+    local before after
+    before=$(fnm exec --using=default node --version 2>/dev/null)
+    fnm install --lts || return
+    after=$(fnm ls | awk '/lts-latest/ {print $2}')
+    fnm default "$after" && fnm use default >/dev/null
+    local major=${after%%.*} v
+    for v in $(fnm ls | awk '{print $2}' | grep "^${major}\\."); do
+      [[ $v != "$after" ]] && fnm uninstall "$v"
+    done
+    echo "Node: ${before:-none} -> $after"
+  }
+fi
 
 # ---- PNPM path ----
 export PNPM_HOME="$HOME/Library/pnpm"

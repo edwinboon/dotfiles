@@ -28,7 +28,7 @@ brew "gh"
 # ---- Languages & package managers ----
 brew "go"
 brew "golangci-lint"
-brew "node"
+brew "fnm" # Node versions; see node-update in .zshrc
 brew "pnpm"
 cask "zulu@17" # JDK 17, picked up as JAVA_HOME in .zshrc
 
