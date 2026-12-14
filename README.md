@@ -10,7 +10,7 @@ machine.
 
 | Tool | Config | Highlights |
 | --- | --- | --- |
-| zsh | `home/.zshrc` | Powerlevel10k, autosuggestions, syntax highlighting, zoxide (`cd`), eza (`ls`), direnv, nvm |
+| zsh | `home/.zshrc` | Powerlevel10k, autosuggestions, syntax highlighting, zoxide (`cd`), eza (`ls`), direnv, fnm (Node) |
 | WezTerm | `home/.wezterm.lua` | FiraCode Nerd Font, Snazzy theme, no tab bar (tmux handles that) |
 | tmux | `home/.tmux.conf` | Prefix `Ctrl+Space`, vim-style panes, sessions survive reboots (resurrect + continuum) |
 | Neovim | `config/nvim/` | lazy.nvim, native LSP + Mason, conform (format on save), nvim-lint, snacks picker, harpoon, oil, Copilot |
@@ -29,7 +29,7 @@ This will:
 
 - Install Homebrew (if not present) and trust the taps listed in the `Brewfile`
 - Install all packages from `Brewfile` via `brew bundle`
-- Install NVM, Bun and TPM (tmux plugin manager) if not present
+- Install the latest Node LTS via fnm, plus Bun and TPM (tmux plugin manager) if not present
 - Create `~/.gitconfig.local` with your current git name/email (or from the example)
 - Symlink the dotfiles into `~/` and `~/.config/`; existing files are moved to `<file>.bak.<timestamp>`
 - Create `~/.zshrc.secrets` from the example file

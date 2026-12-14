@@ -53,13 +53,16 @@ fi
 echo "==> Installing Homebrew packages..."
 brew bundle --file="$DOTFILES_DIR/Brewfile"
 
-# ---- NVM / Bun ----
-# Both installers append to ~/.zshrc by default, which is a symlink into this
-# repo. Stop them from doing so; the tracked .zshrc already loads both.
-if [ ! -d "$HOME/.nvm" ]; then
-  echo "==> Installing NVM..."
-  curl -fsSL https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh | PROFILE=/dev/null bash
+# ---- Node (fnm) ----
+# fnm comes from the Brewfile. The first version installed becomes the default.
+if command -v fnm &>/dev/null && ! fnm ls | grep -q default; then
+  echo "==> Installing Node LTS via fnm..."
+  fnm install --lts
 fi
+
+# ---- Bun ----
+# The installer appends to ~/.zshrc by default, which is a symlink into this
+# repo. Stop it from doing so; the tracked .zshrc already loads Bun.
 
 if [ ! -x "$HOME/.bun/bin/bun" ] && ! command -v bun &>/dev/null; then
   echo "==> Installing Bun..."
