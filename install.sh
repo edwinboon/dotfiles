@@ -70,6 +70,34 @@ if [ ! -x "$HOME/.bun/bin/bun" ] && ! command -v bun &>/dev/null; then
   curl -fsSL https://bun.sh/install | SHELL=/bin/sh bash
 fi
 
+# ---- eo (EO developer CLI) ----
+# Installed from the GitHub release instead of the Homebrew cask: on Homebrew 7
+# the cask's binary is killed while Homebrew generates completions, and the
+# install rolls back. Once installed, `eo` itself reports new versions; rerun
+# this block (or remove /usr/local/bin/eo and rerun ./install.sh) to update.
+if ! command -v eo &>/dev/null; then
+  echo "==> Installing eo..."
+  case "$(uname -m)" in
+    arm64) eo_arch=arm64 ;;
+    x86_64) eo_arch=amd64 ;;
+    *)
+      echo "  Unsupported architecture: $(uname -m)" >&2
+      exit 1
+      ;;
+  esac
+  eo_asset="eo_darwin_${eo_arch}.tar.gz"
+  eo_url="https://github.com/evangelischeomroep/eo-cli/releases/latest/download"
+  eo_tmp="$(mktemp -d)"
+  curl -fsSL -o "$eo_tmp/$eo_asset" "$eo_url/$eo_asset"
+  curl -fsSL -o "$eo_tmp/checksums.txt" "$eo_url/checksums.txt"
+  (cd "$eo_tmp" && grep " $eo_asset\$" checksums.txt | shasum -a 256 -c -)
+  tar -xzf "$eo_tmp/$eo_asset" -C "$eo_tmp" eo
+  sudo mkdir -p /usr/local/bin
+  sudo install -m 0755 "$eo_tmp/eo" /usr/local/bin/eo
+  rm -rf "$eo_tmp"
+  echo "  Installed $(/usr/local/bin/eo version | head -1)"
+fi
+
 # ---- TPM (Tmux Plugin Manager) ----
 if [ ! -d "$HOME/.tmux/plugins/tpm" ]; then
   echo "==> Installing TPM..."

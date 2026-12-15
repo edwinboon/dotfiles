@@ -45,8 +45,9 @@ brew "supabase/tap/supabase"
 
 # ---- Work (EO) ----
 brew "ankitpokhrel/jira-cli/jira-cli"
-# Disabled: the eo cask depends on the azure-cli *formula*, which Homebrew
-# replaced with a cask, so it cannot install. Re-enable once eo-cli fixes it.
+# Disabled: on Homebrew 7 the eo cask's binary is killed while Homebrew
+# generates completions, so the install rolls back. install.sh installs eo
+# from the GitHub release instead. Re-enable once eo-cli fixes the cask.
 # cask "evangelischeomroep/eo-cli/eo"
 
 # ---- Misc ----
